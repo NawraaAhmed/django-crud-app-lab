@@ -1,0 +1,13 @@
+{% extends "base.html" %} {% block content %}
+<h1>Our Perfumes</h1>
+
+<ul>
+  {% for one_perfume in perfumes %}
+  <li>
+    <p>{{ one_perfume.name }}</p>
+    <a href="/perfumes/{{one_perfume.id}}">See Details</a>
+  </li>
+  {% endfor %}
+</ul>
+
+{% endblock content %}

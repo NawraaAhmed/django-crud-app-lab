@@ -1,0 +1,14 @@
+{% extends "base.html" %} {% block content %} {% if form.instance.id %}
+<h1>Edit Perfume</h1>
+{% else %}
+<h1>Create Perfume</h1>
+{% endif %}
+
+<form method="POST">
+  {% csrf_token %} {{form}} {% if form.instance.id %}
+  <button>Edit Perfume</button>
+  {% else %}
+  <button>Create Perfume</button>
+  {% endif %}
+</form>
+{% endblock content %}

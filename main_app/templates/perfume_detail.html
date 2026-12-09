@@ -1,0 +1,13 @@
+{% extends "base.html" %} {% block content %}
+<h1>Perfume Details</h1>
+<p>Perfume: {{ perfume.name }}</p>
+<p>Brand: {{ perfume.brand }}</p>
+<p>Price: BHD {{ perfume.price }}</p>
+
+<a href="/perfumes/{{perfume.id}}/edit">Edit Perfume</a>
+
+<form action="/perfumes/{{perfume.id}}/delete">
+  {% csrf_token %}
+  <button type="submit">Delete Perfume</button>
+</form>
+{% endblock content %}
