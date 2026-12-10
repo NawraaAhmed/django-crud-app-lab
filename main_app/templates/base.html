@@ -9,6 +9,19 @@
     <nav>
       <a href="/">Homepage</a>
       <a href="/perfumes">Perfumes</a>
+      {% if user.is_authenticated %}
+      {% if user.is_superuser %}
+      <a href="/perfumes/create/">Create Perfume</a>
+      {% endif %}
+      <span>{{user.username}}</span>
+      <form method="post" action="/auth/logout/">
+        {% csrf_token %}
+        <button>Logout</button>
+      </form>
+      {% else %}
+      <a href="/auth/signup/">Sign Up</a>
+      <a href="/auth/login/">Login</a>
+      {% endif %}
     </nav>
 
     {% block content %}{% endblock content %}

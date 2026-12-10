@@ -4,10 +4,36 @@
 <p>Brand: {{ perfume.brand }}</p>
 <p>Price: BHD {{ perfume.price }}</p>
 
+{% if user.is_superuser %}
 <a href="/perfumes/{{perfume.id}}/edit">Edit Perfume</a>
 
-<form action="/perfumes/{{perfume.id}}/delete">
+<form action="/perfumes/{{perfume.id}}/delete/">
   {% csrf_token %}
   <button type="submit">Delete Perfume</button>
 </form>
+{% endif %}
+
+<h2>Reviews</h2>
+<ul>
+  {% for review in perfume.reviews.all %}
+  <li>
+    <p>{{ review.reviewer_name }} - Rating: {{ review.rating }}/5</p>
+    <p>{{ review.comment }}</p>
+
+    {% if review.created_by == user %}
+    <a href="/reviews/{{review.id}}/edit/">Edit Review</a>
+    <form action="/reviews/{{review.id}}/delete/" method="post">
+      {% csrf_token %}
+      <button>Delete Review</button>
+    </form>
+    {% endif %}
+  </li>
+  {% empty %}
+  <p>No reviews yet.</p>
+  {% endfor %}
+</ul>
+
+{% if user.is_authenticated %}
+<a href="/perfumes/{{perfume.id}}/reviews/create/">Add Review</a>
+{% endif %}
 {% endblock content %}
